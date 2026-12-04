@@ -1,0 +1,22 @@
+---
+- name: Otomatisasi Konfigurasi Server Linux Pertama
+  hosts: server_lokal
+  tasks:
+    - name: Pastikan paket curl dan tree terinstal
+      become: true
+      apt:
+        name:
+          - curl
+          - tree
+        state: present
+
+    - name: Buat direktori kerja otomatis
+      file:
+        path: /home/rdyln/hasil-ansible
+        state: directory
+        mode: '0755'
+
+    - name: Buat file informasi server
+      copy:
+        dest: /home/rdyln/hasil-ansible/info.txt
+        content: "Server ini dikonfigurasi secara otomatis menggunakan Ansible!\n"
